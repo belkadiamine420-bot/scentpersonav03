@@ -1,0 +1,51 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Public and private user information.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "ScentPersona": {
+      "title": "Scent Persona",
+      "description": "A generated fragrance profile for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "personaName": { "type": "string" },
+        "description": { "type": "string" },
+        "formulation": { "type": "object" },
+        "concentrationType": { "type": "string" },
+        "totalVolume": { "type": "string" },
+        "oilConcentration": { "type": "string" },
+        "baseSolvent": { "type": "object" },
+        "maturationPeriod": { "type": "string" },
+        "technicalNotes": { "type": "string" },
+        "safetyWarnings": { "type": "array" },
+        "stabilityReport": { "type": "string" },
+        "safeAlternative": { "type": "object" },
+        "color": { "type": "object" },
+        "bottleSize": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "personaName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User account documents."
+    },
+    "/personas/{personaId}": {
+      "schema": "ScentPersona",
+      "description": "Saved scent results."
+    }
+  }
+}
