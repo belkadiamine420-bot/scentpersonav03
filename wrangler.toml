@@ -1,0 +1,15 @@
+name = "scent-persona"
+main = "dist/index.html"
+type = "javascript"
+compatibility_date = "2025-01-01"
+
+[build]
+command = "npm run build"
+cwd = "./"
+
+[build.upload]
+format = "modules"
+dir = "./dist"
+
+[env.production]
+name = "scent-persona-production"
