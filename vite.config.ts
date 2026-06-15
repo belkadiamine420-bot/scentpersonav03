@@ -1,23 +1,30 @@
 import path from 'path';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig(({ mode }) => {
-    const env = loadEnv(mode, '.', '');
-    return {
-      server: {
+export default defineConfig({
+    server: {
         port: 3000,
         host: '0.0.0.0',
-      },
-      plugins: [react()],
-      define: {
-        'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
-      },
-      resolve: {
+    },
+    plugins: [react()],
+    // ✅ API keys removed from client bundle - they should be called from backend only
+    resolve: {
         alias: {
-          '@': path.resolve(__dirname, '.'),
+            '@': path.resolve(__dirname, '.'),
         }
-      }
-    };
+    },
+    build: {
+        // Improve code splitting for better caching
+        rollupOptions: {
+            output: {
+                manualChunks: {
+                    'framer-motion': ['framer-motion'],
+                    'firebase': ['firebase/app', 'firebase/auth', 'firebase/firestore'],
+                    'pdf-export': ['html2canvas', 'jspdf'],
+                    'google-genai': ['@google/genai']
+                }
+            }
+        }
+    }
 });
